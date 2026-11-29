@@ -24,6 +24,8 @@ agent ──1. question comment──▶ Todoist task ◀──4. answer comment
 | `slack-app-manifest.yaml` | Slack app definition (no secrets) |
 | `docs/question-template.md` | Todoist comment format + nudge wording |
 | `docs/AGENTS-BLOCK.md` | Paste-in block for CLAUDE.md / AGENTS.md / chat instructions |
+| `docs/CONNECT-AGENTS.md` | Per-agent connection steps + support status |
+| `docs/CHECKLIST.md` | **Everything still needed from Adi** |
 | `scripts/smoke.mjs`, `scripts/oauth-smoke.mjs` | Post-deploy checks |
 | `scripts/check-answer.mjs` | Poll helper for Claude Code / Codex: has Adi answered? (Todoist API) |
 
