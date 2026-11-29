@@ -4,8 +4,8 @@ export interface Env {
   OAUTH_KV: KVNamespace;
   ASSETS: Fetcher;
   OAUTH_PROVIDER: OAuthHelpers;
-  /** Public origin of the Worker, e.g. https://agent-check-in.<sub>.workers.dev */
-  PUBLIC_ORIGIN: string;
+  /** Optional override for the public origin (custom domain). Defaults to the request origin. */
+  PUBLIC_ORIGIN?: string;
   SLACK_CHANNEL_ID: string;
   /** Secrets (wrangler secret put). Never logged. */
   SLACK_BOT_TOKEN: string;

@@ -52,12 +52,13 @@ Posts *"Claude Code: 1 task needs your input"* with the links to `#agents-check-
 ### Cloudflare
 ```bash
 npm ci
-npx wrangler kv namespace create OAUTH_KV   # put the id in wrangler.toml
-npx wrangler deploy                         # note the workers.dev URL; set PUBLIC_ORIGIN in wrangler.toml; deploy again
+npx wrangler deploy                         # creates the OAUTH_KV namespace automatically; prints the workers.dev URL
 npx wrangler secret put SLACK_BOT_TOKEN
 npx wrangler secret put AUTH_PASSWORD
-openssl rand -base64 32 | tr -d '\n' | npx wrangler secret put BEARER_TOKEN
+openssl rand -base64 32 | tr -d '\n' | tee /dev/stderr | npx wrangler secret put BEARER_TOKEN   # keep the printed value for Claude Code / Codex
 ```
+The public URL is taken from each request, so nothing needs editing after deploy. Set `PUBLIC_ORIGIN` only if you add a custom domain and want to pin it.
+
 CI (`.github/workflows/deploy.yml`) runs typecheck + tests on every PR/push and deploys on push to `master` once
 repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and repo variable `DEPLOY_ENABLED=true` are set.
 
@@ -70,7 +71,7 @@ repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and repo variable `
 ## Develop
 
 ```bash
-npm test                      # unit tests
+npm test                      # unit + integration tests inside the Workers runtime (Slack mocked)
 npm run typecheck
 npx wrangler dev              # needs .dev.vars with dummy SLACK_BOT_TOKEN, AUTH_PASSWORD, BEARER_TOKEN
 node scripts/smoke.mjs        # against wrangler dev
