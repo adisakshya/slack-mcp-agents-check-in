@@ -1,0 +1,21 @@
+name = "agent-check-in"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+SLACK_CHANNEL_ID = "C0CMM5TFX0B" # #agents-check-in (not secret)
+PUBLIC_ORIGIN = "https://agent-check-in.REPLACE_ME.workers.dev" # set after first deploy
+
+# OAuth state only (clients, grants, hashed tokens). No app state.
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "REPLACE_AFTER_kv_namespace_create"
+
+# Secrets (never commit): SLACK_BOT_TOKEN, AUTH_PASSWORD, BEARER_TOKEN
+#   npx wrangler secret put SLACK_BOT_TOKEN
