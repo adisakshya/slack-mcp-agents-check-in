@@ -25,6 +25,7 @@ agent ──1. question comment──▶ Todoist task ◀──4. answer comment
 | `docs/question-template.md` | Todoist comment format + nudge wording |
 | `docs/AGENTS-BLOCK.md` | Paste-in block for CLAUDE.md / AGENTS.md / chat instructions |
 | `scripts/smoke.mjs`, `scripts/oauth-smoke.mjs` | Post-deploy checks |
+| `scripts/check-answer.mjs` | Poll helper for Claude Code / Codex: has Adi answered? (Todoist API) |
 
 ## `notify` tool
 

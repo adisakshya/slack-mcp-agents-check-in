@@ -20,6 +20,8 @@ Default if no answer in 24 h: task moves to Blocked / Needs My Input; I stop.
 ```
 
 Rules
+- The bold `**INPUT NEEDED | <Agent> | <time>**` header is mandatory: agents and Adi share one Todoist account,
+  so a comment **without** an agent header is how an answer is recognised. Adi: just reply normally, no header.
 - One decision per comment. Several open decisions on one task = several comments, each numbered.
 - Never put secrets, tokens or personal data in the question.
 - The Slack nudge carries only the task title and link; the question stays in Todoist.

@@ -22,8 +22,12 @@ When you are working on a Todoist AI Tasks task and need a decision from Adi:
    `https://app.todoist.com/app/task/<id>` link). Batch tasks into one call; do not call it again
    for the same question.
 3. **Wait** (autonomous agents only: Claude Code, Codex). Every 30 minutes read the task's comments.
-   The answer is the first comment after your question that you did not write.
-   A number picks that option; anything else is free text to interpret. If unclear, ask once more (steps 1–2).
+   Agents and Adi post from the **same Todoist account**, so authorship can't tell you who wrote what.
+   Rule: every comment you (any agent) write starts with a bold header `**<STATUS> | <agent name> | <time>**`.
+   Adi's answer is the **first comment after your question that does not start with such a header**.
+   A leading number picks that option; anything else is free text to interpret. If unclear, ask once more (steps 1–2).
+   Helper: `TODOIST_API_TOKEN=... node scripts/check-answer.mjs <taskId>` from the agent-check-in repo prints
+   JSON and exits 0 answered · 10 waiting · 20 timed out · 30 no question.
 4. **Timeout.** No answer 24 hours after the question: move the task to
    **🚧 Blocked / Needs My Input**, add a short comment saying you stopped waiting, and stop polling.
    Never pick an option on Adi's behalf because he was silent.
