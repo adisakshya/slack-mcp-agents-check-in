@@ -1,0 +1,20 @@
+name = "agent-check-in"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+SLACK_CHANNEL_ID = "C0CMM5TFX0B" # #agents-check-in (not secret)
+
+# OAuth state only (clients, grants, hashed tokens). No app state.
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+# No id: wrangler creates the namespace on first deploy and remembers it.
+
+# Secrets (never commit): SLACK_BOT_TOKEN, AUTH_PASSWORD, BEARER_TOKEN
+#   npx wrangler secret put SLACK_BOT_TOKEN
