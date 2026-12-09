@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildMessage, escapeSlack, isTodoistUrl, postToSlack } from "../src/slack";
+import { SECTION_LIMIT, buildMessage, escapeSlack, isTodoistUrl, postToSlack } from "../src/slack";
 
 describe("isTodoistUrl", () => {
   it("accepts https Todoist task links", () => {
@@ -30,6 +30,29 @@ describe("buildMessage", () => {
   });
   it("singular headline", () => {
     expect(buildMessage({ agent: "codex", tasks: [tasks[0]] }, "o", "C").text).toBe("Codex: 1 task needs your input");
+  });
+  it("posts as Claude Duet with the Claude logo", () => {
+    const m = buildMessage({ agent: "claude-duet", tasks }, "https://x.dev", "C1");
+    expect(m.username).toBe("Claude Duet");
+    expect(m.icon_url).toBe("https://x.dev/icons/claude.png");
+    expect(m.text).toBe("Claude Duet: 2 tasks need your input");
+  });
+  it("keeps a small batch in one section", () => {
+    expect(buildMessage({ agent: "codex", tasks, note: "n" }, "o", "C").blocks).toHaveLength(1);
+  });
+  it("splits a maximal batch into sections under Slack's limit without losing a task", () => {
+    const longUrl = (i: number) => {
+      const base = `https://app.todoist.com/app/task/${i}-`;
+      return base + "a".repeat(500 - base.length);
+    };
+    const big = Array.from({ length: 20 }, (_, i) => ({ title: "&".repeat(200), url: longUrl(i) }));
+    const m = buildMessage({ agent: "claude-code", tasks: big, note: "&".repeat(200) }, "o", "C");
+    expect(m.blocks.length).toBeGreaterThan(1);
+    for (const b of m.blocks) expect(b.text.text.length).toBeLessThanOrEqual(SECTION_LIMIT);
+    const all = m.blocks.map((b) => b.text.text).join("\n");
+    big.forEach((t) => expect(all).toContain(`<${t.url}|`));
+    expect(all.startsWith("*Claude Code: 20 tasks need your input*")).toBe(true);
+    expect(all.endsWith(`_${"&amp;".repeat(200)}_`)).toBe(true);
   });
   it("escapes note", () => {
     expect(buildMessage({ agent: "gemini", tasks, note: "<!channel>" }, "o", "C").blocks[0].text.text).toContain("&lt;!channel&gt;");

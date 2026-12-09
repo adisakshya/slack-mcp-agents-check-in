@@ -1,6 +1,7 @@
 /** Fixed list of agents allowed to send a check-in. Adding one is a code change on purpose. */
 export const AGENTS = {
   "claude-web": { name: "Claude", icon: "claude.png", emoji: ":large_orange_circle:" },
+  "claude-duet": { name: "Claude Duet", icon: "claude.png", emoji: ":large_orange_circle:" },
   "claude-code": { name: "Claude Code", icon: "claude-code.png", emoji: ":computer:" },
   chatgpt: { name: "ChatGPT", icon: "chatgpt.png", emoji: ":speech_balloon:" },
   codex: { name: "Codex", icon: "codex.png", emoji: ":robot_face:" },

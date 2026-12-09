@@ -1,7 +1,7 @@
 # Reusable instruction block
 
 Paste the block below into `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex) or a chat's custom instructions.
-Replace `<agent-id>` with one of: `claude-web`, `claude-code`, `chatgpt`, `codex`, `gemini`, `perplexity`.
+Replace `<agent-id>` with one of: `claude-web`, `claude-duet`, `claude-code`, `chatgpt`, `codex`, `gemini`, `perplexity`.
 
 ---
 

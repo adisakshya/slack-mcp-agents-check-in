@@ -11,6 +11,7 @@ Status legend: ✅ verified by running · 📄 per vendor docs / reports, not ye
 | Claude Code | `claude mcp add --transport http agent-check-in <URL> --header "Authorization: Bearer $AGENT_CHECKIN_TOKEN"` | Bearer | Yes (30 min) | 📄 server side ✅ locally |
 | Codex (CLI / IDE / app) | `codex mcp add agent-check-in --url <URL> --bearer-token-env-var AGENT_CHECKIN_TOKEN` | Bearer | Yes | 📄 Streamable HTTP only — matches. Codex **cloud** reading the same config is unconfirmed |
 | Claude (web/app) | Settings → Connectors → Add custom connector → URL → sign in with password | OAuth (DCR) | No | 📄 |
+| Claude Duet | Same custom connector on the claude.ai account (Claude Duet uses that account's connectors); `agent: "claude-duet"` | OAuth (DCR) | Only on its scheduled runs | 📄 |
 | ChatGPT | Settings → Apps/Connectors → Advanced → Developer mode → Create → URL, auth OAuth | OAuth (DCR/CIMD) | No | ⚠️ some reports: Plus/Pro limited to read-only connectors; `notify` is a write tool |
 | Gemini (gemini.google.com) | Connected apps → Custom apps → URL | OAuth | No | ⚠️ reportedly personal accounts with Google AI Pro/Ultra only; Streamable HTTP required (matches) |
 | Perplexity | Settings → Connectors → Custom → Add MCP connector → Remote → URL, auth OAuth → sign in | OAuth (auto-discovery) | No | 📄 reportedly Pro/Max/Enterprise; Enterprise needs admin toggle |

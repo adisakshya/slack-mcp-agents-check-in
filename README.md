@@ -1,6 +1,6 @@
 # Agent Check-in
 
-One place where Adi's AI agents (Claude, Claude Code, ChatGPT, Codex, Gemini, Perplexity) say they need his input.
+One place where Adi's AI agents (Claude, Claude Duet, Claude Code, ChatGPT, Codex, Gemini, Perplexity) say they need his input.
 The **question and answer live on the Todoist task**; Slack is only the nudge, sent from each agent's own name and logo.
 
 ```
@@ -36,7 +36,7 @@ agent ──1. question comment──▶ Todoist task ◀──4. answer comment
   "tasks": [{ "title": "Pick a database", "url": "https://app.todoist.com/app/task/123" }],
   "note": "optional one line" }
 ```
-`agent` ∈ `claude-web | claude-code | chatgpt | codex | gemini | perplexity`. URLs must be https Todoist links. 1–20 tasks.
+`agent` ∈ `claude-web | claude-duet | claude-code | chatgpt | codex | gemini | perplexity`. URLs must be https Todoist links. 1–20 tasks.
 Posts *"Claude Code: 1 task needs your input"* with the links to `#agents-check-in`.
 
 ## Auth
